@@ -1,0 +1,4 @@
+/.vs
+/out
+/game/resources/*
+!/game/resources/resource_directory
