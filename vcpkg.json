@@ -2,6 +2,8 @@
   "dependencies": [
     "fmt",
     "sfml",
-    "spdlog"
+    "spdlog",
+    "imgui",
+    "imgui-sfml"
   ]
 }

@@ -15,6 +15,6 @@ namespace SfmlBase {
 		sf::Texture atlas_;
 		std::vector<Enemy> enemies_;
 
-		void poll_events(const std::optional<sf::Event>& event, sf::Window& window);
+		void poll_events(const std::optional<sf::Event>& event, const sf::Window& window);
 	};
 }

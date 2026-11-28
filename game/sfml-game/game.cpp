@@ -1,6 +1,10 @@
-#include <sfml-game/game.h>
 
 #include <spdlog/spdlog.h>
+#include <imgui.h>
+#include <imgui-SFML.h>
+
+#include <sfml-game/game.h>
+#include <sfml-game/imgui-windows.h>
 
 SfmlBase::Game::Game() {
 	running_ = true;
@@ -21,26 +25,43 @@ SfmlBase::Game::Game() {
 	sf::View view(sf::FloatRect({ 0.f, 0.f }, { (window_size.x / 4.0f), (window_size.y / 4.0f) }));
 	window_.setView(view);
 
+	if (!ImGui::SFML::Init(window_)) {
+		spdlog::warn("Imgui was not initialized");
+	}
 
+	// Fix for Using ImGui 1.93 with SFML 3.1.
+	// It pre-bakes ASCII characters, other characters will still corrupt when changed throughout the program loop
+	if (ImFont* font = ImGui::GetIO().Fonts->AddFontDefault()) {
+		if (ImFontBaked* baked = font->GetFontBaked(font->LegacySize)) {
+			for (ImWchar c = 0x20; c <= 0x7E; ++c) {
+				baked->FindGlyph(c);
+			}
+		}
+	}
+
+	sf::Clock deltaClock;
 	spdlog::info("Game starting");
 	while (window_.isOpen() && running_) {
 		while (const std::optional event = window_.pollEvent()) {
 			poll_events(event, window_);
 		}
 
+		const auto cursor_position = sf::Mouse::getPosition(window_);
+		ImGui::SFML::Update(window_, deltaClock.restart());
+		
+		ImguiWindows::input_dialog(cursor_position);
+
 		window_.clear(sf::Color::Black);
-
-
 		for (auto& enemy : enemies_) {
 			enemy.draw(window_);
-			enemy.move();
 		}
 
 
+		ImGui::SFML::Render(window_);
 		window_.display();
 
 	}
-
+	ImGui::SFML::Shutdown(window_);
 	spdlog::info("Game has been quit");
 	if (window_.isOpen()) {
 		spdlog::info("Closing SFML Window");
@@ -49,8 +70,10 @@ SfmlBase::Game::Game() {
 
 }
 
-void SfmlBase::Game::poll_events(const std::optional<sf::Event>& event, sf::Window& window) {
+void SfmlBase::Game::poll_events(const std::optional<sf::Event>& event, const sf::Window& window) {
+
 	if (event.has_value()) {
+		ImGui::SFML::ProcessEvent(window, *event);
 		if (event->is<sf::Event::Closed>()) {
 			running_ = false;
 		}
