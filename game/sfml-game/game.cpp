@@ -39,7 +39,7 @@ SfmlBase::Game::Game() {
 		}
 	}
 
-	sf::Clock deltaClock;
+	sf::Clock delta_clock;
 	spdlog::info("Game starting");
 	while (window_.isOpen() && running_) {
 		while (const std::optional event = window_.pollEvent()) {
@@ -47,7 +47,7 @@ SfmlBase::Game::Game() {
 		}
 
 		const auto cursor_position = sf::Mouse::getPosition(window_);
-		ImGui::SFML::Update(window_, deltaClock.restart());
+		ImGui::SFML::Update(window_, delta_clock.restart());
 		
 		ImguiWindows::input_dialog(cursor_position);
 

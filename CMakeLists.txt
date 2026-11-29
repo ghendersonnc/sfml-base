@@ -29,8 +29,10 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
 	${CMAKE_CURRENT_SOURCE_DIR}/game/main.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/game/sfml-game/game.cpp
-	${CMAKE_CURRENT_SOURCE_DIR}/game/sfml-game/enemy.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/game/sfml-game/imgui-window.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/game/sfml-game/enemy.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/game/sfml-game/player.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/game/sfml-game/entity.cpp
 )
 
 target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE RESOURCE_PATH="${CMAKE_CURRENT_SOURCE_DIR}/game/resources/")
