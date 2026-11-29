@@ -11,6 +11,7 @@ namespace SfmlBase {
 		sf::FloatRect hitbox;
 
 		Entity(const sf::Texture& atlas, const sf::IntRect rect, sf::Vector2f hitbox_size);
+		Entity(const sf::Texture& atlas, const sf::IntRect rect);
 		virtual ~Entity();
 		virtual void draw(sf::RenderWindow& window) = 0;
 

@@ -6,6 +6,10 @@ SfmlBase::Entity::Entity(const sf::Texture& atlas, const sf::IntRect rect, const
 	entity_count++;
 }
 
+SfmlBase::Entity::Entity(const sf::Texture& atlas, const sf::IntRect rect) : sprite(atlas), position_point_(.5f) {
+	entity_count++;
+}
+
 SfmlBase::Entity::~Entity() {
 	entity_count--;
 }

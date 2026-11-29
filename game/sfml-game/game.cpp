@@ -20,7 +20,8 @@ SfmlBase::Game::Game() {
 		spdlog::error("Could not texture atlas at location " RESOURCE_PATH "dungeon_sheet.png");
 	}
 
-	entities_.emplace_back(std::make_unique<Enemy>(atlas_, sf::IntRect({ 20 * 16, 7 * 16 }, { 16, 16 })));
+	
+	entities_.emplace_back(std::make_unique<Enemy>(atlas_, sf::IntRect({ 20 * 16, 7 * 16 }, { 16, 16 }), sf::Vector2f{ 12.0f, 16.0f }));
 	entities_.emplace_back(std::make_unique<Player>(atlas_, sf::IntRect({ 19 * 16, 7 * 16 }, { 16, 16 })));
 
 
