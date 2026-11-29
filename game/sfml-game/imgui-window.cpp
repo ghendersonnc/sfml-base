@@ -1,6 +1,8 @@
 #include "sfml-game/imgui-windows.h"
 #include <imgui.h>
 
+#include "sfml-game/entity.h"
+
 void SfmlBase::ImguiWindows::input_dialog(const sf::Vector2i& cursor_position) {
 	ImGui::Begin("Info");
 
@@ -10,6 +12,8 @@ void SfmlBase::ImguiWindows::input_dialog(const sf::Vector2i& cursor_position) {
 	else {
 		ImGui::Text("Mouse Position: x%d y%d", std::max(0, std::min(1440, cursor_position.x)), std::max(0, std::min(810, cursor_position.y)));
 	}
+
+	ImGui::Text("Entities: %d", Entity::entity_count);
 
 	ImGui::End();
 }

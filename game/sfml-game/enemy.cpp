@@ -1,7 +1,7 @@
 #include <iostream>
 #include <sfml-game/enemy.h>
 
-SfmlBase::Enemy::Enemy(const sf::Texture& atlas, const sf::IntRect rect) : Entity(atlas, rect) {
+SfmlBase::Enemy::Enemy(const sf::Texture& atlas, const sf::IntRect rect) : Entity(atlas, rect, {16.0f, 16.0f}) {
 	sprite.setTextureRect(rect);
 	sprite.setPosition({ 50.f,50.f });
 	const auto sprite_position = sprite.getPosition();
