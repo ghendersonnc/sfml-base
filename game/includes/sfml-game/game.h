@@ -4,6 +4,7 @@
 #include <SFML/Graphics.hpp>
 
 #include <sfml-game/enemy.h>
+#include <sfml-game/entity.h>
 
 namespace SfmlBase {
 	class Game {
@@ -13,8 +14,9 @@ namespace SfmlBase {
 		bool running_;
 		sf::RenderWindow window_;
 		sf::Texture atlas_;
-		std::vector<Enemy> enemies_;
+		std::vector<std::unique_ptr<Entity>> entities_;
 
 		void poll_events(const std::optional<sf::Event>& event, const sf::Window& window);
+		static void fix_glyphs();
 	};
 }

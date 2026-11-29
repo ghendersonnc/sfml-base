@@ -9,9 +9,9 @@ namespace SfmlBase {
 		inline static int enemy_count = 0;
 		
 		Enemy(const sf::Texture& atlas, sf::IntRect rect);
-		~Enemy();
+		~Enemy() override;
 
-		void draw(sf::RenderWindow& window) const;
+		void draw(sf::RenderWindow& window) override;
 		void move();
 
 	private:

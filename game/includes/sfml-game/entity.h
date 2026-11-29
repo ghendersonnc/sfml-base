@@ -11,7 +11,9 @@ namespace SfmlBase {
 		sf::FloatRect hitbox;
 
 		Entity(const sf::Texture& atlas, const sf::IntRect rect);
-		~Entity();
+		virtual ~Entity();
+		virtual void draw(sf::RenderWindow& window) = 0;
+
 	protected:
 		sf::CircleShape position_point_;
 		sf::RectangleShape hitbox_shape_;

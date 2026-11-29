@@ -5,11 +5,12 @@
 
 #include <sfml-game/game.h>
 #include <sfml-game/imgui-windows.h>
+#include "sfml-game/player.h"
 
 SfmlBase::Game::Game() {
 	running_ = true;
 	spdlog::info("Creating SFML Window");
-	window_.create(sf::VideoMode({ 1440,810 }), "yoyo!");
+	window_.create(sf::VideoMode({ 1440,810 }), "SFML GAME :)");
 	window_.setFramerateLimit(60);
 
 	const auto window_size = static_cast<sf::Vector2f>(window_.getSize());
@@ -19,7 +20,8 @@ SfmlBase::Game::Game() {
 		spdlog::error("Could not texture atlas at location " RESOURCE_PATH "dungeon_sheet.png");
 	}
 
-	enemies_.emplace_back(atlas_, sf::IntRect({ 20 * 16, 7 * 16 }, { 16, 16 }));
+	entities_.emplace_back(std::make_unique<Enemy>(atlas_, sf::IntRect({ 20 * 16, 7 * 16 }, { 16, 16 })));
+	entities_.emplace_back(std::make_unique<Player>(atlas_, sf::IntRect({ 19 * 16, 7 * 16 }, { 16, 16 })));
 
 
 	sf::View view(sf::FloatRect({ 0.f, 0.f }, { (window_size.x / 4.0f), (window_size.y / 4.0f) }));
@@ -29,15 +31,7 @@ SfmlBase::Game::Game() {
 		spdlog::warn("Imgui was not initialized");
 	}
 
-	// Fix for Using ImGui 1.93 with SFML 3.1.
-	// It pre-bakes ASCII characters, other characters will still corrupt when changed throughout the program loop
-	if (ImFont* font = ImGui::GetIO().Fonts->AddFontDefault()) {
-		if (ImFontBaked* baked = font->GetFontBaked(font->LegacySize)) {
-			for (ImWchar c = 0x20; c <= 0x7E; ++c) {
-				baked->FindGlyph(c);
-			}
-		}
-	}
+	fix_glyphs();
 
 	sf::Clock delta_clock;
 	spdlog::info("Game starting");
@@ -52,8 +46,8 @@ SfmlBase::Game::Game() {
 		ImguiWindows::input_dialog(cursor_position);
 
 		window_.clear(sf::Color::Black);
-		for (auto& enemy : enemies_) {
-			enemy.draw(window_);
+		for (const auto& entity : entities_) {
+			entity->draw(window_);
 		}
 
 
@@ -87,5 +81,17 @@ void SfmlBase::Game::poll_events(const std::optional<sf::Event>& event, const sf
 		}
 	}
 
+}
+
+void SfmlBase::Game::fix_glyphs() {
+	// Fix for Using ImGui 1.93 with SFML 3.1.
+	// It pre-bakes ASCII characters, other characters will still corrupt when changed throughout the program loop
+	if (ImFont* font = ImGui::GetIO().Fonts->AddFontDefault()) {
+		if (ImFontBaked* baked = font->GetFontBaked(font->LegacySize)) {
+			for (ImWchar c = 0x20; c <= 0x7E; ++c) {
+				baked->FindGlyph(c);
+			}
+		}
+	}
 }
 
